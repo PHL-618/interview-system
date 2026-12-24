@@ -1,4 +1,4 @@
-# 枢鉴-智能面试系统
+# 多模态AI智能面试系统
 
 ![项目版本](https://img.shields.io/badge/version-0.0.1--SNAPSHOT-blue)
 ![Java版本](https://img.shields.io/badge/Java-17-orange)
