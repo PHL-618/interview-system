@@ -42,8 +42,8 @@ public class FaceDetectServiceImpl implements FaceDetectService {
     @Autowired
     private FaceDetectConfig faceDetectConfig;
     
-    // 本地图片存储目录
-    private static final String IMAGE_STORAGE_DIR = "D:\\interview_images\\face_images2";
+    // 本地图片存储目录（可通过 app.data-dir 配置）
+    private static final String IMAGE_STORAGE_DIR = interview.util.AppPaths.FACE_IMAGES_DIR;
     
     @Override
     public int detectExpression(String imageData) {

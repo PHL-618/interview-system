@@ -37,7 +37,7 @@ public class FileController {
         
         try {
             // 构建文件路径
-            Path filePath = Paths.get("interview_backend/uploads/avatars").resolve(filename).normalize();
+            Path filePath = Paths.get(interview.util.AppPaths.uploadPath("avatars")).resolve(filename).normalize();
             logger.info("头像文件完整路径: {}", filePath.toAbsolutePath());
             
             // 检查文件是否存在

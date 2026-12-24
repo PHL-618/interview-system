@@ -25,8 +25,8 @@ public class ImageResourceController {
     
     private static final Logger logger = LoggerFactory.getLogger(ImageResourceController.class);
     
-    // 本地图片存储目录
-    private static final String IMAGE_STORAGE_DIR = "D:\\interview_images\\face_images2";
+    // 本地图片存储目录（可通过 app.data-dir 配置）
+    private static final String IMAGE_STORAGE_DIR = interview.util.AppPaths.FACE_IMAGES_DIR;
     
     /**
      * 获取表情图片
@@ -86,14 +86,16 @@ public class ImageResourceController {
             logger.debug("图片请求路径: {}", pathPart);
             
             // 尝试匹配路径格式
-            if (pathPart.startsWith("D:") || pathPart.contains("interview_images")) {
-                // 如果是完整路径，则直接使用
+            if (pathPart.startsWith("D:") || pathPart.contains("interview_images") || pathPart.contains("face_images2")) {
+                // 历史数据里存的是 Windows 绝对路径（D:\interview_images\face_images2\...），
+                // 现在统一按当前部署环境的图片目录来解析，兼容跨平台。
+                String normalized = pathPart.replace('\\', '/');
+                int idx = normalized.indexOf("face_images2/");
                 Path path;
-                if (pathPart.startsWith("D:")) {
-                    path = Paths.get(pathPart);
+                if (idx >= 0) {
+                    path = Paths.get(IMAGE_STORAGE_DIR, normalized.substring(idx + "face_images2/".length()));
                 } else {
-                    // 如果只是相对路径，添加基础目录
-                    path = Paths.get(IMAGE_STORAGE_DIR, pathPart);
+                    path = Paths.get(IMAGE_STORAGE_DIR, normalized);
                 }
                 
                 if (!Files.exists(path)) {

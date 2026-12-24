@@ -21,11 +21,11 @@ public class FileUtil {
     
     private static final Logger logger = LoggerFactory.getLogger(FileUtil.class);
     
-    // 基础存储路径 - 与 ImageFileUtil 保持一致
-    private static final String BASE_PATH = "D:/interview_images";
+    // 基础存储路径 - 与 ImageFileUtil 保持一致（可通过 app.data-dir 配置）
+    private static final String BASE_PATH = AppPaths.DATA_DIR;
     
     // 定义图片存储路径
-    private static final String UPLOAD_DIR = BASE_PATH + "/face_images2";
+    private static final String UPLOAD_DIR = AppPaths.FACE_IMAGES_DIR;
     
     /**
      * 读取文件为字节数组

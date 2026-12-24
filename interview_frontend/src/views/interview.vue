@@ -1129,12 +1129,10 @@ const connectWebSocket = () => {
   return new Promise((resolve, reject) => {
     // 使用原生WebSocket
     const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    // 使用后端服务器地址和端口
-    const host = window.location.hostname
-    const port = '8081' // 后端服务器端口
-    
-    // 构建WebSocket URL，直接连接到后端WebSocket服务
-    const wsUrl = `${wsProtocol}//${host}:${port}/ws/speech/${sessionId.value}`
+    // 使用同源地址，由 Nginx 反向代理到后端 WebSocket（生产环境不再硬编码 8081）
+    const host = window.location.host
+    // 构建WebSocket URL
+    const wsUrl = `${wsProtocol}//${host}/ws/speech/${sessionId.value}`
     
     console.log('正在连接WebSocket:', wsUrl)
     

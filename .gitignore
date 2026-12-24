@@ -50,3 +50,9 @@ application-local.properties
 
 ### 本地上传的用户文件 ###
 /interview_backend/uploads/
+
+### 部署产物与数据包（含用户数据，不提交）###
+/interview-system-release.tar.gz
+/interview-system-data.tar.gz
+/interview_backend/target/
+/interview_frontend/dist/

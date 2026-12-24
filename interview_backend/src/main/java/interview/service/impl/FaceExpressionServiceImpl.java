@@ -33,8 +33,8 @@ public class FaceExpressionServiceImpl implements FaceExpressionService {
     
     private static final Logger logger = LoggerFactory.getLogger(FaceExpressionServiceImpl.class);
     
-    // 本地图片存储目录
-    private static final String IMAGE_STORAGE_DIR = "D:\\interview_images\\face_images2";
+    // 本地图片存储目录（可通过 app.data-dir 配置）
+    private static final String IMAGE_STORAGE_DIR = interview.util.AppPaths.FACE_IMAGES_DIR;
     
     @Autowired
     private FaceExpressionRecordRepository recordRepository;

@@ -13,10 +13,10 @@ import lombok.Getter;
 @Component
 @ConfigurationProperties(prefix = "spring.datasource")
 public class DatabaseConfig {
-    // 默认值配置
-    private static final String DEFAULT_URL = "jdbc:mysql://rm-cn-3ic4cpsrn0001elo.rwlb.rds.aliyuncs.com:3306/interview_cloud?useSSL=true&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=utf8&useUnicode=true";
-    private static final String DEFAULT_USERNAME = "interview_cloud";
-    private static final String DEFAULT_PASSWORD = "interviewDB_";
+    // 默认值仅用于占位，实际连接信息必须由 application-*.properties 提供
+    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/sj_interview?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=utf8&useUnicode=true";
+    private static final String DEFAULT_USERNAME = "root";
+    private static final String DEFAULT_PASSWORD = "";
     private static final String DEFAULT_DRIVER = "com.mysql.cj.jdbc.Driver";
     
     /**

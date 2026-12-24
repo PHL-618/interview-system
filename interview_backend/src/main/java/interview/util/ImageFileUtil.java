@@ -19,8 +19,8 @@ public class ImageFileUtil {
     
     private static final Logger logger = LoggerFactory.getLogger(ImageFileUtil.class);
     
-    // 基础存储路径
-    private static final String BASE_PATH = "D:/interview_images";
+    // 基础存储路径（可通过 app.data-dir 配置）
+    private static final String BASE_PATH = AppPaths.DATA_DIR;
     
     /**
      * 保存Base64编码的图片

@@ -20,19 +20,19 @@ public class WebConfig implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // 简历照片映射
         registry.addResourceHandler("/api/resume/photos/**")
-                .addResourceLocations("file:interview_backend/uploads/photos/");
+                .addResourceLocations("file:" + interview.util.AppPaths.uploadPath("photos") + "/");
                 
         // 用户头像映射
         registry.addResourceHandler("/api/avatars/**")
-                .addResourceLocations("file:interview_backend/uploads/avatars/");
+                .addResourceLocations("file:" + interview.util.AppPaths.uploadPath("avatars") + "/");
         
         // 公司Logo映射
         registry.addResourceHandler("/api/companies/logos/**")
-                .addResourceLocations("file:interview_backend/uploads/logos/");
+                .addResourceLocations("file:" + interview.util.AppPaths.uploadPath("logos") + "/");
         
         // 营业执照映射
         registry.addResourceHandler("/api/companies/licenses/**")
-                .addResourceLocations("file:interview_backend/uploads/licenses/");
+                .addResourceLocations("file:" + interview.util.AppPaths.uploadPath("licenses") + "/");
         
         logger.info("资源映射配置完成");
     }

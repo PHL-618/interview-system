@@ -180,7 +180,7 @@ public class CompanyInfoServiceImpl implements CompanyInfoService {
         
         try {
             // 创建上传目录
-            String uploadDir = "interview_backend/uploads/logos/";
+            String uploadDir = interview.util.AppPaths.uploadPath("logos") + "/";
             Path uploadPath = Paths.get(uploadDir);
             if (!Files.exists(uploadPath)) {
                 Files.createDirectories(uploadPath);
@@ -217,7 +217,7 @@ public class CompanyInfoServiceImpl implements CompanyInfoService {
         
         try {
             // 创建上传目录
-            String uploadDir = "interview_backend/uploads/licenses/";
+            String uploadDir = interview.util.AppPaths.uploadPath("licenses") + "/";
             Path uploadPath = Paths.get(uploadDir);
             if (!Files.exists(uploadPath)) {
                 Files.createDirectories(uploadPath);

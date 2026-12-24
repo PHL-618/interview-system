@@ -322,7 +322,7 @@ public class UserController {
             }
             
             // 创建存储目录
-            String uploadDir = "interview_backend/uploads/avatars";
+            String uploadDir = interview.util.AppPaths.uploadPath("avatars");
             Path uploadPath = Paths.get(uploadDir);
             if (!Files.exists(uploadPath)) {
                 Files.createDirectories(uploadPath);
@@ -394,7 +394,7 @@ public class UserController {
             String filename = avatarUrl.substring(avatarUrl.lastIndexOf("/") + 1);
             
             // 检查文件是否存在
-            String uploadDir = "interview_backend/uploads/avatars";
+            String uploadDir = interview.util.AppPaths.uploadPath("avatars");
             Path filePath = Paths.get(uploadDir, filename);
             boolean exists = Files.exists(filePath);
             
